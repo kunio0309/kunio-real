@@ -63,6 +63,10 @@ p{margin-bottom:14px}
 .cta{text-align:center}
 .cta .big{margin-bottom:20px}
 .btn{display:block;background:#06c755;color:#fff;text-decoration:none;font-weight:900;font-size:20px;padding:18px;border-radius:40px;box-shadow:0 6px 0 #04913d}
+.share{padding:0 22px 30px;display:grid;gap:12px}
+.sbtn{display:block;width:100%;text-align:center;text-decoration:none;font:inherit;font-weight:900;font-size:17px;padding:14px;border-radius:40px;background:#fff;color:var(--deep);border:2px solid var(--deep);cursor:pointer}
+.sbtn.sline{border-color:#06c755;color:#06a648}
+.copied{text-align:center;font-weight:700;color:var(--green);min-height:1.4em;margin:0}
 .foot{font-size:13px;color:#777;text-align:center;padding:20px}
 </style>
 </head>
@@ -146,7 +150,21 @@ p{margin-bottom:14px}
   <a class="btn" href="https://line.me/ti/p/SSmshYJoIn" target="_blank" rel="noopener">LINEでつながる</a>
 </section>
 
+<section class="share">
+  <a class="sbtn sline" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fkunio0309.github.io%2Fkunio-real%2F%3FopenExternalBrowser%3D1" target="_blank" rel="noopener">このページをLINEで送る</a>
+  <button class="sbtn" id="copyBtn" type="button">このページのURLをコピー</button>
+  <p class="copied" id="copied"></p>
+</section>
+
 <p class="foot">リサイクルマスターKUNIO</p>
+<script>
+document.getElementById('copyBtn').addEventListener('click',function(){
+  var u='https://kunio0309.github.io/kunio-real/',m=document.getElementById('copied');
+  function ok(){m.textContent='コピーしました';setTimeout(function(){m.textContent=''},2500)}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(ok,fb)}else{fb()}
+  function fb(){var x=document.createElement('textarea');x.value=u;x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();try{document.execCommand('copy');ok()}catch(e){m.textContent=u}document.body.removeChild(x)}
+});
+</script>
 </div>
 </body>
 </html>
